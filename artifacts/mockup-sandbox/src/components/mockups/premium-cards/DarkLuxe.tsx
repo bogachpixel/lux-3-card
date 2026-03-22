@@ -1,12 +1,14 @@
 import React from "react";
 
+/* ─── Карточки — точно 3, как на скриншоте ─── */
 const cards = [
   {
     number: "01",
     title: "Опирается на знания",
     description: "Работает на базе лучших книг по бизнесу, психологии и лидерству",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      /* Книга — открытые страницы */
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
       </svg>
@@ -17,7 +19,8 @@ const cards = [
     title: "Идеи → действия",
     description: "Превращает мысли в конкретные, понятные шаги к результату",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      /* Лампочка */
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
         <path d="M9 18h6" />
         <path d="M10 22h4" />
@@ -29,55 +32,30 @@ const cards = [
     title: "Глубоко и по сути",
     description: "Кратко, точно — каждый ответ направлен на реальный рост",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      /* Мишень — концентрические круги */
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
         <circle cx="12" cy="12" r="6" />
         <circle cx="12" cy="12" r="2" />
       </svg>
     ),
   },
-  {
-    number: "04",
-    title: "Персональный подход",
-    description: "Адаптируется под ваш стиль мышления и личные цели",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-  },
-  {
-    number: "05",
-    title: "Высокое качество",
-    description: "Ответы на уровне лучших экспертов и коучей мирового класса",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-      </svg>
-    ),
-  },
-  {
-    number: "06",
-    title: "Разбор вашей ситуации",
-    description: "Точный анализ — каждая рекомендация под ваш конкретный запрос",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    ),
-  },
 ];
+
+/* ─── Фоновый цвет страницы ─── */
+const BG = "#ede5d4";
+/* ─── Цвет карточки ─── */
+const CARD_BG = "#f6f0e4";
 
 export function DarkLuxe() {
   return (
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { background: ${BG}; }
 
         .root {
           font-family: 'Inter', system-ui, sans-serif;
@@ -88,106 +66,123 @@ export function DarkLuxe() {
           justify-content: center;
           padding: 48px 36px;
           background:
-            radial-gradient(ellipse 70% 55% at 15% 20%, rgba(210,185,120,0.28) 0%, transparent 65%),
-            radial-gradient(ellipse 60% 50% at 85% 80%, rgba(200,170,100,0.2) 0%, transparent 60%),
-            radial-gradient(ellipse 80% 70% at 50% 50%, rgba(235,215,170,0.15) 0%, transparent 80%),
-            #f0e6d2;
+            radial-gradient(ellipse 80% 60% at 10% 10%, rgba(210,185,120,0.25) 0%, transparent 60%),
+            radial-gradient(ellipse 70% 55% at 90% 90%, rgba(195,165,95,0.18) 0%, transparent 55%),
+            ${BG};
         }
 
+        /* ── Сетка 3 колонки ── */
         .grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-          max-width: 900px;
+          gap: 18px;
+          max-width: 860px;
           width: 100%;
         }
 
+        /* ── Карточка ── */
         .card {
           position: relative;
           border-radius: 16px;
-          border: 1px solid rgba(190,155,80,0.28);
-          background: rgba(255,252,245,0.55);
-          backdrop-filter: blur(20px) saturate(150%);
-          -webkit-backdrop-filter: blur(20px) saturate(150%);
-          padding: 20px 20px 22px;
+          border: 1px solid rgba(185,155,90,0.22);
+          background: ${CARD_BG};
+          box-shadow:
+            4px 4px 12px rgba(160,130,70,0.10),
+            -2px -2px 8px rgba(255,255,255,0.72);
+          padding: 22px 20px 0;
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: 0;
           cursor: pointer;
-          transition:
-            border-color 0.28s ease,
-            background 0.28s ease,
-            box-shadow 0.28s ease,
-            transform 0.28s ease;
           overflow: hidden;
-        }
-
-        /* single top gloss line */
-        .card::after {
-          content: '';
-          position: absolute;
-          top: 0; left: 12%; right: 12%;
-          height: 1px;
-          background: linear-gradient(to right, transparent, rgba(255,255,255,0.75), transparent);
-          pointer-events: none;
+          transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
         }
 
         .card:hover {
-          border-color: rgba(190,155,80,0.55);
-          background: rgba(235,210,155,0.35);
-          transform: translateY(-2px);
-          box-shadow: 0 8px 32px rgba(160,120,40,0.08);
+          transform: translateY(-3px);
+          border-color: rgba(185,155,90,0.42);
+          box-shadow:
+            6px 8px 18px rgba(150,120,55,0.14),
+            -2px -2px 8px rgba(255,255,255,0.8);
         }
 
-        .card:hover .icon-circle {
-          border-color: rgba(180,145,65,0.65);
-          background: rgba(210,175,90,0.14);
+        /* ── Номер ── */
+        .num {
+          font-size: 10.5px;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          color: rgba(170,135,60,0.52);
+          line-height: 1;
+          margin-bottom: 16px;
         }
 
-        /* top row: icon + title */
+        /* ── Строка: иконка + заголовок ── */
         .top-row {
           display: flex;
           align-items: center;
-          gap: 14px;
+          gap: 13px;
+          margin-bottom: 14px;
         }
 
-        .icon-circle {
+        /* ── Neumorphism-иконка ── */
+        .icon-box {
           flex-shrink: 0;
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
-          border: 1px solid rgba(180,145,65,0.38);
-          background: rgba(210,175,90,0.08);
+          width: 42px;
+          height: 42px;
+          border-radius: 11px;
+          background: ${CARD_BG};
+          /* Neumorphism: выпуклый рельеф */
+          box-shadow:
+            4px 4px 9px rgba(150,120,55,0.18),
+            -4px -4px 9px rgba(255,255,255,0.85),
+            inset 1px 1px 2px rgba(255,255,255,0.6),
+            inset -1px -1px 2px rgba(150,120,55,0.08);
+          border: 1px solid rgba(185,155,90,0.18);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: rgba(155,120,50,0.85);
-          transition: border-color 0.28s ease, background 0.28s ease;
+          color: rgba(155,118,48,0.82);
+          transition: box-shadow 0.26s ease, color 0.26s ease;
         }
 
+        .card:hover .icon-box {
+          color: rgba(145,108,38,1);
+          box-shadow:
+            5px 5px 12px rgba(140,110,45,0.22),
+            -4px -4px 9px rgba(255,255,255,0.9),
+            inset 1px 1px 2px rgba(255,255,255,0.7),
+            inset -1px -1px 2px rgba(140,110,45,0.1);
+        }
+
+        /* ── Заголовок ── */
         .title {
-          color: rgba(60,45,20,0.88);
-          font-size: 14px;
+          color: rgba(50,36,12,0.88);
+          font-size: 14.5px;
           font-weight: 600;
-          line-height: 1.4;
-          letter-spacing: -0.01em;
+          line-height: 1.35;
+          letter-spacing: -0.015em;
         }
 
+        /* ── Описание ── */
         .desc {
-          color: rgba(80,60,25,0.52);
+          color: rgba(80,60,22,0.52);
           font-size: 12.5px;
           font-weight: 400;
           line-height: 1.65;
-          padding-left: 2px;
+          margin-bottom: 18px;
         }
 
-        .num {
-          font-size: 10px;
-          font-weight: 500;
-          letter-spacing: 0.1em;
-          color: rgba(170,135,65,0.5);
-          line-height: 1;
-          margin-bottom: -4px;
+        /* ── Тёмно-бежевая полоска снизу ── */
+        .stripe {
+          height: 3px;
+          background: linear-gradient(
+            to right,
+            rgba(160,128,68,0.55) 0%,
+            rgba(185,150,80,0.35) 40%,
+            rgba(185,150,80,0.08) 100%
+          );
+          margin: 0 -0px;          /* на всю ширину карточки */
+          border-radius: 0 0 16px 16px;
         }
       `}</style>
 
@@ -196,11 +191,16 @@ export function DarkLuxe() {
           {cards.map((card) => (
             <div key={card.number} className="card">
               <span className="num">{card.number}</span>
+
               <div className="top-row">
-                <div className="icon-circle">{card.icon}</div>
+                <div className="icon-box">{card.icon}</div>
                 <h3 className="title">{card.title}</h3>
               </div>
+
               <p className="desc">{card.description}</p>
+
+              {/* Тёмно-бежевая полосочка */}
+              <div className="stripe" />
             </div>
           ))}
         </div>
